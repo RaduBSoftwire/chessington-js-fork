@@ -37,7 +37,7 @@ describe('Pawn', () => {
     describe('black pawns', () => {
 
         let board: Board;
-        beforeEach(() => board = new Board(Player.BLACK));
+        beforeEach(() => board = new Board());
 
         it('can only move one square down if they have already moved', () => {
             const pawn = new Pawn(Player.BLACK);
