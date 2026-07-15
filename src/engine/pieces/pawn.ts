@@ -9,8 +9,21 @@ export default class Pawn extends Piece {
     }
 
     public getAvailableMoves(board: Board): Square[] {
+
+        const position = board.findPiece(this)
         let squares: Square[] = [];
-        squares.push(new Square(1, 0));
+
+        if (this.player === Player.WHITE) {
+            squares.push(Square.at(position.row + 1, position.col + 0))
+            if (position.row === 1) {
+                squares.push(Square.at(position.row + 2, position.col + 0))
+            }
+        } else {
+            squares.push(Square.at(position.row - 1, position.col + 0))
+            if (position.row === 6) {
+                squares.push(Square.at(position.row - 2, position.col + 0))
+            }
+        }
         return squares;
     }
 }
